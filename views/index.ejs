@@ -14,8 +14,8 @@
             <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
         </div>
 
-        <% articles.forEach(({content, link}) => { %>
-            <div class="row row-cols-3 g-6">
+        <div class="row row-cols-3 g-6">
+            <% articles.forEach(({content, link}) => { %>
                 <div class="col">
                     <div class="card">
                         <div class="card-body">
@@ -25,8 +25,8 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        <% }) %>
+            <% }) %>
+        </div>
     </main>
 </body>
 </html>
