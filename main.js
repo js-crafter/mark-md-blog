@@ -12,6 +12,7 @@ async function getCreatedAt(path) {
 }
 
 app.set('view engine', 'ejs');
+app.use(express.static('static'));
 
 app.get('/', async (req, res) => {
     const articles = [];

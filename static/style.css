@@ -1,0 +1,16 @@
+.card-content {
+    position: relative;
+    height: 120px;
+    overflow: hidden;
+}
+
+.card-content::after {
+    display: block;
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 20px;
+    background-image: linear-gradient( rgba(0,0,0, 0), var(--bs-bg-body));
+}

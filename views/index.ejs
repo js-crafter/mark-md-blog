@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mark Md Blog</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <main class="container">
@@ -21,9 +22,11 @@
                         <div class="card-body">
                             <time datetime="<%= createdAt %>" t class="badge badge-subtle theme-primary me-auto"><%= createdAt %></time>
 
-                            <%- content %>
+                            <div class="card-content mb-4">
+                                <%- content %>
+                            </div>
 
-                            <a class="btn-subtle theme-inverse mt-4" href="<%= link %>">Подробнее</a>
+                            <a class="btn-subtle theme-inverse" href="<%= link %>">Подробнее</a>
                         </div>
                     </div>
                 </div>
