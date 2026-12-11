@@ -15,10 +15,12 @@
         </div>
 
         <div class="row row-cols-3 g-6">
-            <% articles.forEach(({content, link}) => { %>
+            <% articles.forEach(({content, link, createdAt}) => { %>
                 <div class="col">
                     <div class="card">
                         <div class="card-body">
+                            <time datetime="<%= createdAt %>" t class="badge badge-subtle theme-primary me-auto"><%= createdAt %></time>
+
                             <%- content %>
 
                             <a href="<%= link %>">See</a>
