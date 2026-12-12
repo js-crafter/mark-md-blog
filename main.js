@@ -11,48 +11,61 @@ async function getCreatedAt(path) {
     return new Date((await stat(path)).birthtime).toLocaleString();
 }
 
-async function getDataPost(pathMdFile, maxLength) {
+async function getDataArticle(pathMdFile, maxLengthPreview = 0) {
     const name = path.parse(pathMdFile).name;
     const [ mdContent, createdAt ] = await Promise.all([
         readFile(pathMdFile, 'utf8'),
         getCreatedAt(pathMdFile),
     ]);
-    const content = await marked.parse(maxLength ? mdContent.slice(0, maxLength) : mdContent, { async: true });
+    const preview = await marked.parse(mdContent.slice(0, maxLengthPreview), { async: true });
+    const content = await marked.parse(mdContent, { async: true });
 
     return ({
         name,
+        preview,
         content,
         createdAt,
     });
 }
 
-function sortedByDate(a, b) {
+function sortedArticleByDate(a, b) {
     return new Date(a.createdAt) - new Date(b.createdAt);
+}
+
+function searchArticle(article, query) {
+    return article.content.toLowerCase().includes(query.toLowerCase());
+}
+
+function searchArticles(articles, query) {
+    return articles.filter(article => searchArticle(article, query));
 }
 
 app.set('view engine', 'ejs');
 app.use(express.static('static'));
 
 app.get('/', async (req, res) => {
+    const query = req.query?.search ?? '';
     const articles = [];
     const files = await readdir(pathMd);
 
     for (const file of files) {
         const pathMdFile = pathMd + file;
-        const article = await getDataPost(pathMdFile, 200);
+        const article = await getDataArticle(pathMdFile, 200);
 
         articles.push(article);
     }
 
-    articles.sort(sortedByDate);
+    articles.sort(sortedArticleByDate);
 
-    res.render('index', { articles });
+    const searchedArticles = searchArticles(articles, query);
+
+    res.render('index', { articles: searchedArticles });
 });
 
 app.get('/:name', async (req, res) => {
     const name = req.params.name;
     const pathMdFile = pathMd + name + '.md';
-    const article = await getDataPost(pathMdFile);
+    const article = await getDataArticle(pathMdFile);
     
     res.render('article', article);
 });

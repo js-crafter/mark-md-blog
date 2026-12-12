@@ -9,21 +9,21 @@
 </head>
 <body>
     <main class="container">
-        <div class="input-group my-12">
+        <form action="/" method="get" class="input-group my-12">
             <span class="input-group-text" id="inputGroup-sizing-default">Search</span>
 
-            <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
-        </div>
+            <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" id="search" name="search">
+        </form>
 
         <div class="row row-cols-3 g-6">
-            <% articles.forEach(({content, name, createdAt}) => { %>
+            <% articles.forEach(({preview, name, createdAt}) => { %>
                 <div class="col">
                     <div class="card">
                         <div class="card-body">
                             <time datetime="<%= createdAt %>" t class="badge badge-subtle theme-primary me-auto"><%= createdAt %></time>
 
                             <div class="card-content mb-4">
-                                <%- content %>
+                                <%- preview %>
                             </div>
 
                             <a class="btn-subtle theme-inverse" href="<%= name %>">Подробнее</a>
