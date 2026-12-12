@@ -11,6 +11,25 @@ async function getCreatedAt(path) {
     return new Date((await stat(path)).birthtime).toLocaleString();
 }
 
+async function getDataPost(pathMdFile, maxLength) {
+    const name = path.parse(pathMdFile).name;
+    const [ mdContent, createdAt ] = await Promise.all([
+        readFile(pathMdFile, 'utf8'),
+        getCreatedAt(pathMdFile),
+    ]);
+    const content = await marked.parse(maxLength ? mdContent.slice(0, maxLength) : mdContent, { async: true });
+
+    return ({
+        name,
+        content,
+        createdAt,
+    });
+}
+
+function sortedByDate(a, b) {
+    return new Date(a.createdAt) - new Date(b.createdAt);
+}
+
 app.set('view engine', 'ejs');
 app.use(express.static('static'));
 
@@ -20,17 +39,12 @@ app.get('/', async (req, res) => {
 
     for (const file of files) {
         const pathMdFile = pathMd + file;
-        const mdFile = await readFile(pathMdFile, 'utf8');
-        const link = path.parse(file).name;
-        const content = marked.parse(mdFile);
-        const createdAt = await getCreatedAt(pathMdFile);
+        const article = await getDataPost(pathMdFile, 200);
 
-        articles.push({
-            content,
-            link,
-            createdAt,
-        });
+        articles.push(article);
     }
+
+    articles.sort(sortedByDate);
 
     res.render('index', { articles });
 });
@@ -38,11 +52,9 @@ app.get('/', async (req, res) => {
 app.get('/:name', async (req, res) => {
     const name = req.params.name;
     const pathMdFile = pathMd + name + '.md';
-    const mdFile = await readFile(pathMdFile, 'utf8');
-    const content = marked.parse(mdFile);
-    const createdAt = await getCreatedAt(pathMdFile);
+    const article = await getDataPost(pathMdFile);
     
-    res.render('article', { content, name, createdAt });
+    res.render('article', article);
 });
 
 app.listen(port, () => {
