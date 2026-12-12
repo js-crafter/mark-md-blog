@@ -65,9 +65,21 @@ app.get('/', async (req, res) => {
 app.get('/:name', async (req, res) => {
     const name = req.params.name;
     const pathMdFile = pathMd + name + '.md';
-    const article = await getDataArticle(pathMdFile);
-    
-    res.render('article', article);
+    let article = [];
+
+    try {
+        article = await getDataArticle(pathMdFile);
+
+        res.render('article', article);
+    } catch(error) {
+        console.error(error);
+        
+        res.status(404).render('404');
+    }
+});
+
+app.use((req, res) => {
+    res.status(404).render('404');
 });
 
 app.listen(port, () => {
