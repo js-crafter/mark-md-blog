@@ -10,28 +10,48 @@
 <body>
     <main class="container">
         <form action="/" method="get" class="input-group my-12">
-            <span class="input-group-text" id="inputGroup-sizing-default">Search</span>
+            <span class="input-group-text" id="inputGroup-sizing-default">Поиск</span>
 
-            <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" id="search" name="search">
+            <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" id="query" name="query" value="<%= query %>">
         </form>
 
-        <div class="row row-cols-3 g-6">
-            <% articles.forEach(({preview, name, createdAt}) => { %>
-                <div class="col">
-                    <div class="card">
-                        <div class="card-body">
-                            <time datetime="<%= createdAt %>" t class="badge badge-subtle theme-primary me-auto"><%= createdAt %></time>
+        <% if (articles.length) { %>
+            <div class="row row-cols-3 g-6">
+                <% articles.forEach(({preview, name, createdAt}) => { %>
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-body">
+                                <time datetime="<%= createdAt %>" t class="badge badge-subtle theme-primary me-auto"><%= createdAt %></time>
 
-                            <div class="card-content mb-4">
-                                <%- preview %>
+                                <div class="card-content mb-4">
+                                    <%- preview %>
+                                </div>
+
+                                <a class="btn-subtle theme-inverse" href="<%= name %>">Подробнее</a>
                             </div>
-
-                            <a class="btn-subtle theme-inverse" href="<%= name %>">Подробнее</a>
                         </div>
                     </div>
-                </div>
-            <% }) %>
-        </div>
+                <% }) %>
+            </div>
+
+            <% if (pages > 1) { %>
+                <nav class="mt-12">
+                    <ul class="pagination">
+                        <li class="page-item<% if (page === 1) { %> disabled<% } %>">
+                            <a class="page-link" href="/?page=<%= page - 1 %><% if (query) { %>&query=<%= query %><% } %>">Назад</a>
+                        </li>
+                        <li class="page-item">
+                            <span class="page-link"><%= page %> / <%= pages %></span>
+                        </li>
+                        <li class="page-item<% if (page === pages) { %> disabled<% } %>">
+                            <a class="page-link" href="/?page=<%= page + 1 %><% if (query) { %>&query=<%= query %><% } %>">Вперед</a>
+                        </li>
+                    </ul>
+                </nav>
+            <% } %>
+        <% } else { %>
+            <p>Ничего не найдено 🤨</p>
+        <% } %>
     </main>
 </body>
 </html>

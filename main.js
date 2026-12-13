@@ -44,7 +44,10 @@ app.set('view engine', 'ejs');
 app.use(express.static('static'));
 
 app.get('/', async (req, res) => {
-    const query = req.query?.search ?? '';
+    const limit = 3;
+    const page = parseInt(req.query?.page ?? 1, 10);
+    const skip = (page - 1) * limit;
+    const query = req.query?.query ?? '';
     const articles = [];
     const files = await readdir(pathMd);
 
@@ -59,7 +62,9 @@ app.get('/', async (req, res) => {
 
     const searchedArticles = searchArticles(articles, query);
 
-    res.render('index', { articles: searchedArticles });
+    const pages = Math.ceil(searchedArticles.length / limit);
+
+    res.render('index', { articles: searchedArticles.slice(skip, skip + limit), page, pages, query });
 });
 
 app.get('/:name', async (req, res) => {
