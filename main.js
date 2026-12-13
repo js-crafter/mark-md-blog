@@ -8,7 +8,7 @@ const pathMd = 'markdown/';
 const app = express();
 
 async function getCreatedAt(path) {
-    return new Date((await stat(path)).birthtime).toLocaleString();
+    return (await stat(path)).mtimeMs;
 }
 
 async function getDataArticle(pathMdFile, maxLengthPreview = 0) {
@@ -29,7 +29,7 @@ async function getDataArticle(pathMdFile, maxLengthPreview = 0) {
 }
 
 function sortedArticleByDate(a, b) {
-    return new Date(a.createdAt) - new Date(b.createdAt);
+    return b.createdAt - a.createdAt;
 }
 
 function searchArticle(article, query) {
@@ -44,7 +44,7 @@ app.set('view engine', 'ejs');
 app.use(express.static('static'));
 
 app.get('/', async (req, res) => {
-    const limit = 3;
+    const limit = 6;
     const page = parseInt(req.query?.page ?? 1, 10);
     const skip = (page - 1) * limit;
     const query = req.query?.query ?? '';

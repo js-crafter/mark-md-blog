@@ -18,10 +18,12 @@
         <% if (articles.length) { %>
             <div class="row row-cols-3 g-6">
                 <% articles.forEach(({preview, name, createdAt}) => { %>
+                    <% const time = new Date(createdAt).toLocaleString() %>
+
                     <div class="col">
                         <div class="card">
                             <div class="card-body">
-                                <time datetime="<%= createdAt %>" t class="badge badge-subtle theme-primary me-auto"><%= createdAt %></time>
+                                <time datetime="<%= time %>" t class="badge badge-subtle theme-primary me-auto"><%= time %></time>
 
                                 <div class="card-content mb-4">
                                     <%- preview %>
